@@ -11,6 +11,10 @@ Format:
 
 ---
 
+## 2026-11-24 — Kürleme arayüz kartı — KiCad sembol dönüşüm sırası
+- Ne oldu: `sch_lib.xf` önce aynalayıp sonra döndürüyordu. KiCad ise **önce döndürüp sonra aynalıyor**. rot+mirror birlikte kullanılan J6'nın pinleri ters tarafa düştü (ERC pin_not_connected). Ayrıca yan (90/270) duran güç sembolünde alan açısı "0" verilince yazı dikey çıktı. KiCad alan açısını sembol dönüşüne göre yorumluyor; yatay yazı için açı "90" kalmalı.
+- Kural: Pin konumunu dönüş → ayna sırasıyla hesapla. Sembolü döndürüp aynaladıktan sonra pin uçlarını ERC ile doğrula. Konnektörlerdeki yan GND sembollerinin değer yazısını gizle (hide). Yakın aralıklı dikey pasiflerde (≤7.62 mm) değer yazıları çakışır; ≥10 mm aralık bırak. (`15-kicad-otomasyon.md`)
+
 ## 2026-11-11 — NANO-C — 3D model koordinat hatası (kullanıcı fark etti)
 - Ne oldu: TYPE-C-31-M-12'nin EasyEDA 3D modeli footprint'e göre 180° yanlış dönük ve orijini 2.21 mm kayıktı. Gövde kartın içine kaymıştı. Yerleşim review'ında 3D ayrıntılı incelenmediği için kaçtı. Yalnız 180° düzeltmek de yetmedi, bacaklar bu kez ağız tarafına geçti.
 - Kural: Yerleşimden önce `scripts/check_3d.py` çalıştır. Sonra yüksek çözünürlüklü render'da her IC için pin 1 noktasını, her diyot/LED için katodu, her konnektör için bacak ve ağız yönünü pad numaralarıyla karşılaştır. Düzeltmeyi kütüphanede kalıcı yap (idempotent `fix_lib.py`), board'da değil.
