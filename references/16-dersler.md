@@ -11,6 +11,10 @@ Format:
 
 ---
 
+## 2026-11-27 — Hassas tartı — Tel ucu başka pinin ucuna düştü (sessiz kısa devre)
+- Ne oldu: HX711 VFB bölücü teli, sabit uzunluklu (10.16 mm) LCSC direncinin alt ucu INA+ pin satırına denk geldiği için INA+ pin ucunda bitti. VFB ile INA+ birleşti. Pinler pasif olduğu için ERC 0 hata verdi. Görsel incelemede yakalandı. kicad-happy ayrıca bir GND sembolünün telin ortasına oturduğunu buldu.
+- Kural: Üreteçle çizimden sonra **her zaman** `verify_netlist.py` (beklenen net → pin listesi; bölünmüş/birleşmiş net kontrolü) çalıştır. Dikey pasif uzunluğunu (LCSC R/C = 10.16 mm) hesaba kat; IC pin satırlarına denk gelen tel uçlarını kontrol et. (`15-kicad-otomasyon.md`)
+
 ## 2026-11-24 — Kürleme arayüz kartı — KiCad sembol dönüşüm sırası
 - Ne oldu: `sch_lib.xf` önce aynalayıp sonra döndürüyordu. KiCad ise **önce döndürüp sonra aynalıyor**. rot+mirror birlikte kullanılan J6'nın pinleri ters tarafa düştü (ERC pin_not_connected). Ayrıca yan (90/270) duran güç sembolünde alan açısı "0" verilince yazı dikey çıktı. KiCad alan açısını sembol dönüşüne göre yorumluyor; yatay yazı için açı "90" kalmalı.
 - Kural: Pin konumunu dönüş → ayna sırasıyla hesapla. Sembolü döndürüp aynaladıktan sonra pin uçlarını ERC ile doğrula. Konnektörlerdeki yan GND sembollerinin değer yazısını gizle (hide). Yakın aralıklı dikey pasiflerde (≤7.62 mm) değer yazıları çakışır; ≥10 mm aralık bırak. (`15-kicad-otomasyon.md`)
